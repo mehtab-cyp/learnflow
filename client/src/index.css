@@ -9,49 +9,54 @@
     --font-display: 'Syne', sans-serif;
     --font-sans: 'Bricolage Grotesque', sans-serif;
 
-    /* Dark mode professional, modern gradients */
-    --background: 240 50% 4%; /* #05050F */
-    --foreground: 240 20% 98%; 
+    /* Refined modern palette */
+    --background: 240 10% 3.9%; /* Richer black */
+    --foreground: 0 0% 98%; 
     
-    --surface1: 240 50% 8%; /* #0A0A1E */
-    --surface2: 240 45% 11%; /* #0F0F28 */
+    --surface1: 240 10% 7%;
+    --surface2: 240 10% 10%;
 
-    --primary: 162 100% 45%; /* #00E5A0 Mint Green */
-    --primary-foreground: 240 50% 4%;
+    --primary: 160 84% 39%; /* More mature Emerald/Mint */
+    --primary-foreground: 0 0% 100%;
     
-    --secondary: 259 100% 62%; /* #7B3FFF Electric Purple */
+    --secondary: 262 83% 58%; /* Rebalanced Purple */
     --secondary-foreground: 0 0% 100%;
 
-    --accent: 16 100% 60%; /* #FF6B35 Warm Orange */
+    --accent: 12 76% 61%; /* More professional Coral/Orange */
     --accent-foreground: 0 0% 100%;
 
-    --muted: 240 10% 25%;
-    --muted-foreground: 240 10% 65%;
+    --muted: 240 5% 15%;
+    --muted-foreground: 240 5% 65%;
 
-    --border: 240 30% 18%;
-    --ring: 162 100% 45%;
+    --border: 240 5% 15%;
+    --ring: 160 84% 39%;
     
-    --radius: 1rem;
+    --radius: 1.25rem;
   }
 
   body {
-    @apply bg-background text-foreground antialiased overflow-x-hidden;
+    @apply bg-background text-foreground antialiased selection:bg-primary/30;
     font-family: var(--font-sans);
+    letter-spacing: -0.01em;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    @apply tracking-tight;
+    @apply tracking-tight font-extrabold;
   }
 }
 
 @layer utilities {
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-accent;
+    @apply bg-clip-text text-transparent bg-gradient-to-br from-white via-white to-white/50;
   }
   
   .glass-panel {
-    @apply bg-surface1/80 backdrop-blur-xl border border-white/5;
+    @apply bg-white/[0.03] backdrop-blur-2xl border border-white/[0.08];
+  }
+  
+  .neo-card {
+    @apply bg-surface1 border border-white/[0.05] rounded-[2rem] shadow-2xl;
   }
   
   .hide-scrollbar::-webkit-scrollbar {

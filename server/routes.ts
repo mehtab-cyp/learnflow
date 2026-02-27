@@ -115,42 +115,42 @@ export async function registerRoutes(
 async function seedDatabase() {
   const existingTopics = await storage.getTopics();
   if (existingTopics.length === 0) {
-    const t1 = await storage.createTopic({ name: "Technology", emoji: "💻", category: "Tech" });
-    const t2 = await storage.createTopic({ name: "Business", emoji: "📈", category: "Finance" });
-    const t3 = await storage.createTopic({ name: "Science", emoji: "🔬", category: "Education" });
-    const t4 = await storage.createTopic({ name: "Health", emoji: "🧠", category: "Wellness" });
-    const t5 = await storage.createTopic({ name: "Design", emoji: "🎨", category: "Art" });
+    const t1 = await storage.createTopic({ name: "Global Innovation", emoji: "🌐", category: "Trends" });
+    const t2 = await storage.createTopic({ name: "Strategic Design", emoji: "📐", category: "Creative" });
+    const t3 = await storage.createTopic({ name: "Neuroscience", emoji: "🧠", category: "Science" });
+    const t4 = await storage.createTopic({ name: "Sustainable Growth", emoji: "🌿", category: "Economy" });
+    const t5 = await storage.createTopic({ name: "Productivity Systems", emoji: "⚡", category: "Meta" });
 
     if (t1) {
       await storage.createContentItem({
-        title: "The Future of AI in Development",
-        type: "Article",
-        source: "TechDaily",
-        summary: "How AI is reshaping the way developers write and review code.",
-        url: "https://example.com/ai",
-        imageUrl: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=800",
+        title: "The Silent Architecture of Decisions",
+        type: "Analysis",
+        source: "Cognitive Weekly",
+        summary: "An exploration into how subtle environmental cues and digital interfaces shape our daily choices more than we realize.",
+        url: "#",
+        imageUrl: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=1200",
         topicId: t1.id,
       });
 
       await storage.createContentItem({
-        title: "Understanding Microservices",
-        type: "Video",
-        source: "YouTube",
-        summary: "A 10-minute guide to microservice architecture.",
-        url: "https://example.com/microservices",
-        imageUrl: "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&q=80&w=800",
+        title: "Micro-Habits for Macro Returns",
+        type: "Guide",
+        source: "The Modern Stoic",
+        summary: "Why the compounding effect of small, intentional actions outweighs large, infrequent bursts of motivation.",
+        url: "#",
+        imageUrl: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&q=80&w=1200",
         topicId: t1.id,
       });
     }
 
     if (t2) {
       await storage.createContentItem({
-        title: "Startup Funding 101",
-        type: "Audio",
-        source: "Startup Podcast",
-        summary: "Learn the basics of Seed vs Series A rounds.",
-        url: "https://example.com/funding",
-        imageUrl: "https://images.unsplash.com/photo-1553729459-efe14ef6055d?auto=format&fit=crop&q=80&w=800",
+        title: "The Intersection of Ethics and AI",
+        type: "Podcast",
+        source: "Future Dialect",
+        summary: "Navigating the grey areas of algorithmic bias and the responsibility of the modern technologist.",
+        url: "#",
+        imageUrl: "https://images.unsplash.com/photo-1620712943543-bcc4628c6750?auto=format&fit=crop&q=80&w=1200",
         topicId: t2.id,
       });
     }

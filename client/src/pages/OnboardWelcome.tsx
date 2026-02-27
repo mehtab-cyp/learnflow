@@ -6,44 +6,45 @@ export default function OnboardWelcome() {
   const cards = [
     {
       icon: BrainCircuit,
-      title: "Bite-sized Learning",
-      desc: "Master complex topics through short, engaging daily content.",
-      color: "from-primary/20 to-primary/5",
+      title: "Curation Engine",
+      desc: "Distilling global insights into actionable, bite-sized learning paths.",
+      color: "from-white/[0.05] to-transparent",
       iconColor: "text-primary"
     },
     {
       icon: Target,
-      title: "Personalized Feed",
-      desc: "An algorithm tailored to your exact interests and goals.",
-      color: "from-secondary/20 to-secondary/5",
+      title: "Contextual Feed",
+      desc: "Experience an interface that evolves with your intellectual curiosity.",
+      color: "from-white/[0.05] to-transparent",
       iconColor: "text-secondary"
     },
     {
       icon: Zap,
-      title: "AI Powered",
-      desc: "Chat with our AI tutor instantly to clarify any concept.",
-      color: "from-accent/20 to-accent/5",
+      title: "Deep Dialogue",
+      desc: "Engage with content through our integrated AI for immediate clarity.",
+      color: "from-white/[0.05] to-transparent",
       iconColor: "text-accent"
     }
   ];
 
   return (
-    <div className="min-h-screen bg-background flex flex-col px-6 py-12 relative overflow-hidden">
-      {/* Decorative Blob */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-secondary/10 rounded-full blur-[120px] pointer-events-none" />
+    <div className="min-h-screen bg-background flex flex-col px-8 py-16 relative overflow-hidden">
+      {/* Decorative Blur */}
+      <div className="absolute top-[-10%] right-[-10%] w-[400px] h-[400px] bg-primary/10 rounded-full blur-[100px] pointer-events-none" />
 
       <motion.div 
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 15 }}
         animate={{ opacity: 1, y: 0 }}
-        className="flex-1 flex flex-col relative z-10"
+        transition={{ duration: 0.8, ease: "circOut" }}
+        className="flex-1 flex flex-col relative z-10 max-w-md mx-auto w-full"
       >
-        <div className="mt-8 mb-12">
-          <h1 className="text-4xl font-display font-bold text-white mb-4">
-            Welcome to <br/>
-            <span className="text-gradient">LearnFlow</span>
+        <div className="mt-12 mb-16 text-center">
+          <h1 className="text-5xl font-display font-black text-white mb-6 leading-[1.1] tracking-tight">
+            Elevate your <br/>
+            <span className="text-gradient">Daily Flux</span>
           </h1>
-          <p className="text-muted-foreground text-lg">
-            Your journey to continuous learning starts right here.
+          <p className="text-muted-foreground text-lg font-medium leading-relaxed max-w-[280px] mx-auto">
+            Precision learning for the modern intellectual.
           </p>
         </div>
 
@@ -51,28 +52,28 @@ export default function OnboardWelcome() {
           {cards.map((card, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.2 + (i * 0.1) }}
-              className={`p-6 rounded-3xl bg-gradient-to-br ${card.color} border border-white/5 flex gap-4 items-start backdrop-blur-md`}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 * i, duration: 0.6 }}
+              className={`p-6 rounded-[2rem] bg-gradient-to-br ${card.color} border border-white/[0.08] flex gap-5 items-center backdrop-blur-sm group hover:border-white/20 transition-colors`}
             >
-              <div className="bg-surface1 p-3 rounded-2xl shadow-lg shadow-black/20">
-                <card.icon className={`w-6 h-6 ${card.iconColor}`} />
+              <div className="bg-surface2 p-4 rounded-2xl border border-white/5 shadow-inner">
+                <card.icon className={`w-5 h-5 ${card.iconColor}`} />
               </div>
-              <div>
-                <h3 className="font-display font-bold text-white text-lg mb-1">{card.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{card.desc}</p>
+              <div className="flex-1">
+                <h3 className="font-display font-bold text-white text-base mb-0.5 tracking-tight">{card.title}</h3>
+                <p className="text-muted-foreground/80 text-[13px] leading-snug">{card.desc}</p>
               </div>
             </motion.div>
           ))}
         </div>
 
-        <div className="mt-8 space-y-4">
-          <Link href="/onboard-topics" className="block w-full py-4 rounded-2xl bg-primary text-primary-foreground font-bold text-center shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-all hover:scale-[1.02] active:scale-[0.98]">
-            Get Started
+        <div className="mt-12 space-y-4">
+          <Link href="/onboard-topics" className="block w-full py-5 rounded-[2rem] bg-white text-black font-extrabold text-center shadow-2xl hover:bg-white/90 transition-all hover:scale-[1.01] active:scale-[0.99] tracking-tight">
+            Initialize Journey
           </Link>
-          <a href="/api/login" className="block w-full py-4 rounded-2xl bg-surface1 text-white font-semibold text-center border border-white/5 hover:bg-surface2 transition-all">
-            I already have an account
+          <a href="/api/login" className="block w-full py-4 text-muted-foreground font-semibold text-center hover:text-white transition-colors text-sm">
+            Access Existing Terminal
           </a>
         </div>
       </motion.div>
